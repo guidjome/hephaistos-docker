@@ -1,0 +1,16 @@
+services:
+  stirling-pdf:
+    image: stirlingtools/stirling-pdf:latest
+    container_name: stirling-pdf
+    restart: unless-stopped
+    environment:
+      LANGS: fr_FR
+    volumes:
+      - ./config:/configs
+    mem_limit: 2g
+    networks:
+      - proxy
+
+networks:
+  proxy:
+    external: true
