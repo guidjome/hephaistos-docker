@@ -32,6 +32,30 @@
 		root * /srv/budget
 		file_server
 	}
+	@qbit host qbit.maison.nocturne.cloud
+	handle @qbit {
+		reverse_proxy gluetun:8080
+	}
+
+	@prowlarr host prowlarr.maison.nocturne.cloud
+	handle @prowlarr {
+		reverse_proxy prowlarr:9696
+	}
+
+	@radarr host radarr.maison.nocturne.cloud
+	handle @radarr {
+		reverse_proxy radarr:7878
+	}
+
+	@sonarr host sonarr.maison.nocturne.cloud
+	handle @sonarr {
+		reverse_proxy sonarr:8989
+	}
+
+	@bazarr host bazarr.maison.nocturne.cloud
+	handle @bazarr {
+		reverse_proxy bazarr:6767
+	}
 	# Tout nom non déclaré est refusé
 	handle {
 		abort
