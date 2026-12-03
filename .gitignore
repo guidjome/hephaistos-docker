@@ -3,3 +3,5 @@
 */work/
 */conf/
 .env
+**/pb_data/
+downloads/torrents/
