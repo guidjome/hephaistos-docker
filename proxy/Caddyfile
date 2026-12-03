@@ -21,16 +21,13 @@
 	handle @adguard {
 		reverse_proxy adguard:3000
 	}
-	
+        @dockge host dockge.maison.nocturne.cloud
+        handle @dockge {
+                reverse_proxy dockge:5001
+        }	
 	@pdf host pdf.maison.nocturne.cloud
 	handle @pdf {
 		reverse_proxy stirling-pdf:8080
-	}
-
-	@budget host budget.maison.nocturne.cloud
-	handle @budget {
-		root * /srv/budget
-		file_server
 	}
 	@qbit host qbit.maison.nocturne.cloud
 	handle @qbit {
@@ -60,6 +57,86 @@
 	@bazarr host bazarr.maison.nocturne.cloud
 	handle @bazarr {
 		reverse_proxy bazarr:6767
+	}
+	@seerr host films.maison.nocturne.cloud
+	handle @seerr {
+		reverse_proxy seerr:5055
+	}
+	@homepage host home.maison.nocturne.cloud 
+	handle @homepage {
+		reverse_proxy homepage:3000
+	}
+	@mealie host recettes.maison.nocturne.cloud 
+	handle @mealie {
+		reverse_proxy mealie:9000
+	}
+        @backrest host backrest.maison.nocturne.cloud
+        handle @backrest {
+                reverse_proxy backrest:9898
+	}
+        @wud host wud.maison.nocturne.cloud
+        handle @wud {
+                reverse_proxy wud:3000
+        }
+	@nigel host nigel.maison.nocturne.cloud
+	handle @nigel {
+		reverse_proxy hermes-maison:9119
+	}
+	@pappabot host tim.maison.nocturne.cloud
+	handle @pappabot {
+		reverse_proxy hermes-pappabook:9119
+	}
+	@mathune host mathune.maison.nocturne.cloud
+	handle @mathune {
+		handle /api/* {
+			reverse_proxy pb-mathune:8080
+		}
+		handle /_/* {
+			reverse_proxy pb-mathune:8080
+		}
+		handle {
+			root * /srv/mathune
+			file_server {
+				hide .git
+			}
+		}
+	}
+        @pappabook host pappabook.maison.nocturne.cloud
+        handle @pappabook {
+                handle /api/* {
+                        reverse_proxy pb-pappabook:8080
+                }
+                handle /_/* {
+                        reverse_proxy pb-pappabook:8080
+                }
+                handle {
+			redir / /pages/ 302
+                        root * /srv/pappabook
+                        file_server {
+                                hide .git
+                        }
+                }
+        }
+        @pappabook-dev host pappabook-dev.maison.nocturne.cloud
+        handle @pappabook-dev {
+                handle /api/* {
+                        reverse_proxy pb-pappabook-dev:8080
+                }
+                handle /_/* {
+                        reverse_proxy pb-pappabook-dev:8080
+                }
+                handle {
+                        redir / /pages/ 302
+                        root * /srv/pappabook-dev
+                        file_server {
+                                hide .git
+                        }
+                }
+        }
+	@smokeping host smokeping.maison.nocturne.cloud
+	handle @smokeping {
+		redir / /smokeping/ 302
+		reverse_proxy smokeping:80
 	}
 	# Tout nom non déclaré est refusé
 	handle {
