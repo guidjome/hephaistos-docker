@@ -13,7 +13,7 @@ services:
       - ./data:/app/data
     environment:
       TZ: Europe/Paris
-      BASE_URL: https://recettes.maison.nocturne.cloud"
+      BASE_URL: https://recettes.maison.nocturne.cloud
     networks:
       - proxy
 
