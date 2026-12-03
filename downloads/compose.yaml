@@ -76,6 +76,18 @@ services:
     networks:
       - proxy
 
+  lidarr:
+    image: lscr.io/linuxserver/lidarr:latest
+    container_name: lidarr
+    restart: unless-stopped
+    environment: *env
+    volumes:
+      - ./config/lidarr:/config
+      - /mnt/nas/musique:/music
+      - /opt/docker/downloads/torrents:/downloads
+    networks:
+      - proxy
+
   bazarr:
     image: lscr.io/linuxserver/bazarr:latest
     container_name: bazarr
