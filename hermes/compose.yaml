@@ -1,0 +1,42 @@
+x-hermes: &hermes
+  image: nousresearch/hermes-agent:latest
+  restart: unless-stopped
+  command: gateway run
+  shm_size: 1g          # nécessaire pour la navigation web (SEO, recherches)
+  networks: [proxy]
+  deploy:
+    resources:
+      limits:
+        memory: 3G
+        cpus: "2.0"
+
+services:
+  hermes-maison:
+    <<: *hermes
+    container_name: hermes-maison
+    volumes:
+      - ./maison:/opt/data
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - HERMES_DASHBOARD=1
+      - HERMES_DASHBOARD_BASIC_AUTH_USERNAME=${MAISON_DASH_USER}
+      - HERMES_DASHBOARD_BASIC_AUTH_PASSWORD=${MAISON_DASH_PWD}
+      - HERMES_DASHBOARD_BASIC_AUTH_SECRET=${MAISON_DASH_SECRET}
+
+  hermes-pappabook:
+    <<: *hermes
+    container_name: hermes-pappabook
+    volumes:
+      - ./pappabook:/opt/data
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - HERMES_DASHBOARD=1
+      - HERMES_DASHBOARD_BASIC_AUTH_USERNAME=${PAPPA_DASH_USER}
+      - HERMES_DASHBOARD_BASIC_AUTH_PASSWORD=${PAPPA_DASH_PWD}
+      - HERMES_DASHBOARD_BASIC_AUTH_SECRET=${PAPPA_DASH_SECRET}
+
+networks:
+  proxy:
+    external: true

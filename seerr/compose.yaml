@@ -1,0 +1,18 @@
+services:
+  seerr:
+    image: ghcr.io/seerr-team/seerr:latest
+    container_name: seerr
+    init: true
+    restart: unless-stopped
+    environment:
+      TZ: Europe/Paris
+    volumes:
+      - ./config:/app/config
+    networks:
+      - proxy
+    ports:
+      - "5055:5055"
+
+networks:
+  proxy:
+    external: true

@@ -1,0 +1,26 @@
+services:
+  backrest:
+    image: garethgeorge/backrest:latest
+    container_name: backrest
+    hostname: hephaistos
+    restart: unless-stopped
+    environment:
+      TZ: Europe/Paris
+      BACKREST_DATA: /data
+      BACKREST_CONFIG: /config/config.json
+      XDG_CACHE_HOME: /cache
+    volumes:
+      - ./data:/data
+      - ./config:/config
+      - ./cache:/cache
+      - /mnt/nas/backups:/repo
+      - /opt/docker:/sources/docker:ro
+      - ./restore:/restore
+    ports:
+      - "9898:9898"
+    networks:
+      - proxy
+
+networks:
+  proxy:
+    external: true

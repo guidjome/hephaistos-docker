@@ -5,3 +5,5 @@
 .env
 **/pb_data/
 downloads/torrents/
+wud/store/
+pocketbase/*/prod_db/

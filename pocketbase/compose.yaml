@@ -1,0 +1,34 @@
+x-pocketbase: &pocketbase
+  image: pocketbase:0.41.1
+  restart: unless-stopped
+  networks:
+    - proxy
+
+services:
+  pb-pappabook:
+    <<: *pocketbase
+    container_name: pb-pappabook
+    volumes:
+      - ./pappabook/pb_data:/pb/pb_data
+      - ./pappabook/pb_migrations:/pb/pb_migrations
+      - ./pappabook/pb_hooks:/pb/pb_hooks
+
+  pb-pappabook-dev:
+    <<: *pocketbase
+    container_name: pb-pappabook-dev
+    volumes:
+      - ./pappabook-dev/pb_data:/pb/pb_data
+      - ./pappabook-dev/pb_migrations:/pb/pb_migrations
+      - ./pappabook-dev/pb_hooks:/pb/pb_hooks
+
+  pb-mathune:
+    <<: *pocketbase
+    container_name: pb-mathune
+    volumes:
+      - ./mathune/pb_data:/pb/pb_data
+      - ./mathune/pb_migrations:/pb/pb_migrations
+      - ./mathune/pb_hooks:/pb/pb_hooks
+
+networks:
+  proxy:
+    external: true

@@ -1,0 +1,22 @@
+services:
+  mealie:
+    image: ghcr.io/mealie-recipes/mealie:latest
+    container_name: mealie
+    restart: unless-stopped
+    ports:
+      - "9925:9000"
+    deploy:
+      resources:
+        limits:
+          memory: 1000M
+    volumes:
+      - ./data:/app/data
+    environment:
+      TZ: Europe/Paris
+      BASE_URL: https://recettes.maison.nocturne.cloud"
+    networks:
+      - proxy
+
+networks:
+  proxy:
+    external: true
