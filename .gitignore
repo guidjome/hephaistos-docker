@@ -8,3 +8,4 @@ downloads/torrents/
 wud/store/
 pocketbase/*/prod_db/
 sites/
+backrest/cache/
