@@ -39,7 +39,7 @@
 
 	@prowlarr host prowlarr.maison.nocturne.cloud
 	handle @prowlarr {
-		reverse_proxy prowlarr:9696
+		reverse_proxy gluetun:9696
 	}
 
 	@radarr host radarr.maison.nocturne.cloud
