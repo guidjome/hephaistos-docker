@@ -12,6 +12,9 @@ services:
       - /var/run/docker.sock:/var/run/docker.sock:ro
     networks:
       - proxy
+    environment:
+      PUID: 1000
+      PGID: 973  # groupe docker de l'hôte, pour lire /var/run/docker.sock
 networks:
   proxy:
     external: true
