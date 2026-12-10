@@ -9,3 +9,8 @@ wud/store/
 pocketbase/*/prod_db/
 sites/
 backrest/cache/
+network/smokeping/
+network/inventaire.md
+network/rapport/rapport.log
+network/rapport/graph.png
+__pycache__/

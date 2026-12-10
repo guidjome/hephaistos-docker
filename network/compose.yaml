@@ -1,0 +1,41 @@
+# Diagnostic réseau local — hephaistos
+name: network-diag
+
+services:
+  smokeping:
+    image: lscr.io/linuxserver/smokeping:latest
+    container_name: smokeping
+    hostname: hephaistos     # nom affiché dans les graphiques
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Europe/Paris
+    volumes:
+      - ./smokeping/config:/config
+      - ./smokeping/data:/data
+      - ./.env:/secrets/telegram.env:ro   # token + chat_id pour les alertes
+    ports:
+      - "8095:80"            # interface web (accès direct LAN)
+    networks:
+      - default
+      - proxy                # joignable par Caddy : smokeping.maison.nocturne.cloud
+    restart: unless-stopped
+
+  iperf3:
+    image: networkstatic/iperf3:latest
+    container_name: iperf3
+    command: ["-s"]
+    # réseau hôte : évite le proxy/NAT de Docker, qui fausserait les mesures de débit
+    network_mode: host       # écoute sur 5201/tcp+udp (libre)
+    restart: unless-stopped
+
+  openspeedtest:
+    image: openspeedtest/latest:latest
+    container_name: openspeedtest
+    ports:
+      - "3010:3000"          # 3000 est déjà pris par homepage sur l'hôte
+    restart: unless-stopped
+
+networks:
+  proxy:
+    external: true
